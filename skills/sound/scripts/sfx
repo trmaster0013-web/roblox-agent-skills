@@ -1,0 +1,7 @@
+#!/bin/sh
+# Runs sfxtool with numpy/scipy/matplotlib in a uv-managed Python (no system install needed).
+DIR="$(cd "$(dirname "$0")" && pwd)"
+UV="${UV:-$HOME/.local/bin/uv}"
+[ -x "$UV" ] || UV="$(command -v uv)"
+[ -n "$UV" ] || { echo "uv not found: install it (curl -LsSf https://astral.sh/uv/install.sh | sh)" >&2; exit 1; }
+exec "$UV" run -q --python 3.12 --with numpy --with scipy --with matplotlib python "$DIR/sfxtool.py" "$@"
